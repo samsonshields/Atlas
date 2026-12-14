@@ -1,7 +1,11 @@
 import { test, expect, type Page } from "@playwright/test";
 
 async function capture(page: Page, name: string) {
-  await page.screenshot({ path: `../docs/review/${name}.png`, fullPage: true });
+  if (!process.env.ATLAS_ACCEPTANCE)
+    await page.screenshot({
+      path: `../docs/review/${name}.png`,
+      fullPage: true,
+    });
 }
 async function fits(page: Page) {
   expect(

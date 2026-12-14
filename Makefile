@@ -15,11 +15,14 @@ install:
 dev:
 	node --env-file-if-exists=.env infra/dev.mjs
 
-check: contracts-check
+check: contracts-check build
 	.venv/bin/ruff check api tests contracts/generate.py
 	.venv/bin/mypy api tests contracts/generate.py
 	npm --prefix web run lint
 	npm --prefix web run typecheck
+
+.PHONY: build
+build:
 	npm --prefix web run build
 
 test:
@@ -47,3 +50,9 @@ seed: migrate
 
 integration: db
 	ATLAS_INTEGRATION=1 .venv/bin/pytest -q tests/integration
+
+.PHONY: e2e ci
+e2e: seed build
+	ATLAS_ACCEPTANCE=1 npm --prefix web run e2e
+
+ci: check test integration e2e

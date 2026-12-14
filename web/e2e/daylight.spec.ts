@@ -10,10 +10,11 @@ async function capture(page: Page, view: string, width: number) {
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
-  await page.screenshot({
-    fullPage: true,
-    path: `../docs/review/${view}-${width}.png`,
-  });
+  if (!process.env.ATLAS_ACCEPTANCE)
+    await page.screenshot({
+      fullPage: true,
+      path: `../docs/review/${view}-${width}.png`,
+    });
 }
 
 for (const width of [1440, 390, 768, 720]) {

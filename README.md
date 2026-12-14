@@ -2,21 +2,18 @@
 
 A global trade explorer for comparing import partners and tracing each figure to its source.
 
-The Horizon homepage, Explore dashboard and FastAPI run locally. PostgreSQL serves invented trade data for Germany and five suppliers from 2010 through 2023. No API keys are needed.
+The Daylight frontend and FastAPI run locally. PostgreSQL serves invented trade data for Germany and five suppliers from 2010 through 2023. No API keys are needed.
 
 ## Start here
 
 The [web app](http://127.0.0.1:5173/) runs on port 5173. The [API server](http://127.0.0.1:8000/) redirects to its interactive documentation. The optional `.env` file is only needed for overrides.
 
-Use Make, uv with Python 3.12 (`uv python install 3.12` if missing), Node 26 and npm 11. Start Docker Desktop or a local Docker engine with Compose. From the repository root run
+Use Make, uv with Python 3.12 (`uv python install 3.12` if missing), Node 26 and npm 11. Start Docker Desktop or a local Docker engine with Compose. Install Google Chrome for Playwright. From the repository root run
 
 ```sh
 make doctor
 make install
-make seed
-make check
-make test
-make integration
+make ci
 make dev
 ```
 
@@ -34,6 +31,9 @@ PostgreSQL listens on 127.0.0.1:55432. Keep the automatically generated, ignored
 | migrate | Start the database and run `PYTHONPATH=api .venv/bin/python -m atlas.db migrate` |
 | seed | Apply migrations and run `PYTHONPATH=api .venv/bin/python -m atlas.db seed` |
 | integration | Start the database and run `ATLAS_INTEGRATION=1 .venv/bin/pytest -q tests/integration`. Each database test creates and removes its own schema. |
-| check | `make contracts-check`, `.venv/bin/ruff check api tests contracts/generate.py`, `.venv/bin/mypy api tests contracts/generate.py`, then `npm --prefix web run` with `lint`, `typecheck` and `build` |
+| ci | `make check test integration e2e` runs the local synthetic acceptance gate |
+| e2e | `make seed build`, then `ATLAS_ACCEPTANCE=1 npm --prefix web run e2e` against temporary local servers |
+| build | `npm --prefix web run build` |
+| check | `make contracts-check`, `make build`, `.venv/bin/ruff check api tests contracts/generate.py`, `.venv/bin/mypy api tests contracts/generate.py`, then `npm --prefix web run` with `lint` and `typecheck` |
 | test | `.venv/bin/pytest -q` and `npm --prefix web test` (Vitest with jsdom) |
 | dev | `node --env-file-if-exists=.env infra/dev.mjs` runs Uvicorn on 127.0.0.1:8000 and Vite on 127.0.0.1:5173 with an /api proxy |
