@@ -31,11 +31,14 @@ const keys: Record<string, [number, number, number]> = {
   e: [0, 0, -1],
 };
 // Visit each halftone cell on the visible hemisphere with its world point and surface normal.
+// This runs for thousands of cells per frame, so p and n are reused: visitors must not keep them.
 function cells(
   view: number[][],
   cell: number,
   visit: (x: number, y: number, p: number[], n: number[]) => void,
 ) {
+  const p = [0, 0, 0],
+    n = [0, 0, 0];
   for (let y = -R + cell / 2; y < R; y += cell)
     for (let x = -R + cell / 2; x < R; x += cell) {
       const nx = x / R,
@@ -43,10 +46,12 @@ function cells(
         q = nx * nx + ny * ny;
       if (q >= 1) continue;
       const nz = Math.sqrt(1 - q);
-      const p = [0, 1, 2].map(
-        (i) => nx * view[0][i] + ny * view[1][i] + nz * view[2][i],
-      );
-      visit(x, y, p, [nx, ny, nz]);
+      for (let i = 0; i < 3; i++)
+        p[i] = nx * view[0][i] + ny * view[1][i] + nz * view[2][i];
+      n[0] = nx;
+      n[1] = ny;
+      n[2] = nz;
+      visit(x, y, p, n);
     }
 }
 function fallback() {
@@ -98,6 +103,7 @@ export default function Globe({
         : home;
     let view = initial;
     let pending = 0;
+    let live = true;
     const render = () => {
       pending = 0;
       const width = el.clientWidth;
@@ -246,8 +252,9 @@ export default function Globe({
       if (z > 0) label(x, y, partner.name, y < v);
       if (w > 0) label(u, v, reporter.name, v <= y);
     };
+    // A late callback (such as fonts.ready) must not paint a stale pair onto a reused canvas.
     const redraw = () => {
-      if (!pending) pending = requestAnimationFrame(render);
+      if (live && !pending) pending = requestAnimationFrame(render);
     };
     update.current = redraw;
     const observer = new ResizeObserver(redraw);
@@ -294,6 +301,7 @@ export default function Globe({
     };
     redraw();
     return () => {
+      live = false;
       observer.disconnect();
       cancelAnimationFrame(pending);
       update.current = () => {};

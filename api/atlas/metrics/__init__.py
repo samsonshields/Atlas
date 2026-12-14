@@ -64,14 +64,18 @@ def series(reader: Reader, query: SeriesQuery) -> Series:
     release = reader.release
     if release.id != query.release_id:
         raise ValueError("Release mismatch")
+    codes = query.partners.split(",")
+    if not all(reader.supports(query.reporter, code) for code in codes):
+        raise ValueError("Unsupported reporter or partner")
     rows = []
-    for code in query.partners.split(","):
-        if not reader.supports(query.reporter, code):
-            raise ValueError("Unsupported reporter or partner")
+    years = range(query.start, query.end + 1)
+    # Every partner shares the reporter's world total for a year: read it once.
+    worlds = {year: reader.observation(query.reporter, "WLD", year) for year in years}
+    for code in codes:
         baseline = None
-        for year in range(query.start, query.end + 1):
+        for year in years:
             partner = reader.observation(query.reporter, code, year)
-            world = reader.observation(query.reporter, "WLD", year)
+            world = worlds[year]
             current, reason = ratio(partner, world)
             if year == query.start:
                 baseline = current

@@ -26,6 +26,7 @@ from atlas.schemas import (
 )
 
 router = APIRouter(prefix="/api/v1")
+REPORTERS = frozenset(reporter for reporter, _ in COVERAGE)
 errors: dict[int | str, dict[str, Any]] = {
     404: {"model": Error, "description": "Unknown release"},
     410: {"model": Error, "description": "Retired release"},
@@ -58,7 +59,7 @@ def read(
         if len(request.query_params.getlist(key)) > 1:
             return error(422, "invalid_selection", "Repeated parameter", key)
     if isinstance(query, (SeriesQuery, EvidenceQuery)):
-        if query.reporter not in {r for r, _ in COVERAGE}:
+        if query.reporter not in REPORTERS:
             return error(422, "invalid_selection", "Unsupported reporter", "reporter")
         codes = (
             query.partners.split(",")
