@@ -22,7 +22,7 @@ make dev
 
 Open [ATLAS](http://127.0.0.1:5173/) and [proxied health](http://127.0.0.1:5173/api/v1/health). Expect `{"status":"ok"}`. Ctrl-C stops both servers. To change the API port, copy `.env.example` to `.env` and edit `ATLAS_API_PORT`. Keep secrets out of Vite variables.
 
-Check [readiness](http://127.0.0.1:5173/api/v1/ready), [catalog](http://127.0.0.1:5173/api/v1/catalog) and [the China series](http://127.0.0.1:5173/api/v1/series?release_id=demo-v1&reporter=DEU&partners=CHN&start=2010&end=2023). Open [Explore](http://127.0.0.1:5173/explore) or search for a supplier on the homepage. Drag the globe freely, use the arrow keys to turn, Q/E to roll and Home to reset. Compare and Briefs are planned for T05.
+Check [readiness](http://127.0.0.1:5173/api/v1/ready), [catalog](http://127.0.0.1:5173/api/v1/catalog) and [the China series](http://127.0.0.1:5173/api/v1/series?release_id=demo-v1&reporter=DEU&partners=CHN&start=2010&end=2023). Open [Explore](http://127.0.0.1:5173/explore) or search for a supplier on the homepage. Drag the globe freely, use the arrow keys to turn, Q/E to roll and Home to reset. Open [Compare](http://127.0.0.1:5173/compare) to select suppliers and years, or [Briefs](http://127.0.0.1:5173/brief) for a written finding. Play advances the selected year. View evidence shows the current and starting records. Copy link preserves the selection and Download CSV exports the selected suppliers over the full date range.
 
 PostgreSQL listens on 127.0.0.1:55432. Keep the automatically generated, ignored `.env.atlas-db` password file with the local volume. Ctrl-C leaves the database running. Stop it with `docker compose -f infra/compose.yaml stop db` and restart it with `make db`. Repeating `make seed` reuses demo-v1.
 

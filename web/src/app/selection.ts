@@ -106,5 +106,87 @@ export function matches(list: Pair[], term: string) {
   });
 }
 export function share(row?: Row) {
-  return row?.share_pct == null ? "—" : `${Number(row.share_pct).toFixed(1)}%`;
+  return row?.share_pct == null
+    ? "—"
+    : `${decimal.format(Number(row.share_pct))}%`;
+}
+
+const decimal = new Intl.NumberFormat("en-US", {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
+const usd = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 2,
+  minimumFractionDigits: 0,
+});
+export function money(value: string | null) {
+  if (value === null) return "—";
+  const [dollars, cents] = value.split(".");
+  return usd.format(BigInt(dollars)) + (cents === "00" ? "" : `.${cents}`);
+}
+export function change(row: Row) {
+  if (row.delta_pp === null) return "—";
+  const n = Number(row.delta_pp);
+  return `${(n > 0 ? "+" : "") + decimal.format(n)} pp`;
+}
+export function detail(row: Row) {
+  return row.reason?.replaceAll("_", " ") ?? "";
+}
+export type Action =
+  | { type: "cell"; partner: string; year: number }
+  | { type: "toggle"; partner: string }
+  | { type: "supplier"; partner: string }
+  | { type: "range"; field: "start" | "end"; year: number }
+  | { type: "pair"; pair: Pair };
+
+export function reduceSelection(s: Selection, a: Action): Selection {
+  const codes = s.partners.split(",");
+  switch (a.type) {
+    case "cell":
+      return codes.includes(a.partner) && a.year >= s.start && a.year <= s.end
+        ? { ...s, selected: a.partner, year: a.year }
+        : s;
+    case "toggle": {
+      const next = codes.includes(a.partner)
+        ? codes.filter((c) => c !== a.partner)
+        : [...codes, a.partner].sort();
+      if (!next.length || next.length > 5) return s;
+      return {
+        ...s,
+        partners: next.join(","),
+        selected: next.includes(s.selected) ? s.selected : next[0],
+      };
+    }
+    case "supplier":
+      return {
+        ...s,
+        selected: a.partner,
+        partners: codes.includes(a.partner) ? s.partners : a.partner,
+      };
+    case "range": {
+      const start = a.field === "start" ? a.year : s.start;
+      const end = a.field === "end" ? a.year : s.end;
+      return start > end
+        ? s
+        : { ...s, start, end, year: Math.max(start, Math.min(end, s.year)) };
+    }
+    case "pair":
+      if (a.pair.reporter.code !== s.reporter)
+        return sample(s.release_id, a.pair);
+      return reduceSelection(s, {
+        type: "supplier",
+        partner: a.pair.partner.code,
+      });
+  }
+}
+export function csvLink({
+  release_id,
+  reporter,
+  partners,
+  start,
+  end,
+}: Selection) {
+  return `/api/v1/export.csv?${new URLSearchParams({ release_id, reporter, partners, start: String(start), end: String(end) })}`;
 }

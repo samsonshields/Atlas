@@ -4,9 +4,18 @@ import { Theme } from "@astryxdesign/core/theme";
 import { neutralTheme } from "@astryxdesign/theme-neutral/built";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Brief } from "../features/brief/Brief";
+import { Matrix, SupplierChoices } from "../features/compare/Compare";
+import { EvidencePanel } from "../features/evidence/Evidence";
+import { Timeline } from "./Timeline";
 import { ApiError, useCatalog, useSeries } from "./data";
 import {
   link,
+  change,
+  money,
+  detail,
+  reduceSelection,
+  type Action,
   pairs,
   sample,
   selection,
@@ -79,52 +88,41 @@ function Spark({ rows }: { rows: Row[] }) {
     </svg>
   );
 }
-const usd = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 2,
-  minimumFractionDigits: 0,
-});
-function money(value: string | null) {
-  if (value === null) return "—";
-  const [dollars, cents] = value.split(".");
-  return usd.format(BigInt(dollars)) + (cents === "00" ? "" : `.${cents}`);
-}
-function change(row: Row) {
-  if (row.delta_pp === null) return "—";
-  const n = Number(row.delta_pp);
-  return `${(n > 0 ? "+" : "") + n.toFixed(1)} pp`;
-}
-function detail(row: Row) {
-  return row.reason?.replaceAll("_", " ") ?? "";
-}
 function Atlas() {
   const [location, setUrl] = useState(() => new URL(window.location.href));
   const [fallback, setFallback] = useState(false);
   const [menu, setMenu] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const home = location.pathname === "/";
+  const [announcement, announce] = useState("");
+  const compare = location.pathname === "/compare";
+  const brief = location.pathname === "/brief";
   const explore = location.pathname === "/explore";
   const catalog = useCatalog(location.searchParams.get("release_id"));
   const data = catalog.data;
   const choices = data ? pairs(data) : [];
   const match = data ? selection(data, location.searchParams) : null;
-  const s = match?.value;
   const pair = match?.pair;
-  const series = useSeries(s);
-  const suppliers = choices.filter((p) => p.reporter.code === s?.reporter);
-  const ranked = useSeries(
-    fallback && explore && s
-      ? {
-          ...s,
-          partners: suppliers
-            .map((p) => p.partner.code)
-            .sort()
-            .join(","),
-        }
-      : undefined,
+  const suppliers = choices.filter(
+    (p) => p.reporter.code === pair?.reporter.code,
   );
-
+  const initial = match?.value;
+  const comparison = initial && {
+    ...initial,
+    partners: [
+      initial.selected,
+      ...suppliers
+        .map((p) => p.partner.code)
+        .filter((c) => c !== initial.selected),
+    ]
+      .slice(0, 5)
+      .sort()
+      .join(","),
+  };
+  const s =
+    compare && !location.searchParams.has("partners") ? comparison : initial;
+  const series = useSeries(s);
+  const ranked = useSeries(fallback && explore ? comparison : undefined);
   const rows = series.data?.rows.filter((r) => r.partner === s?.selected) ?? [];
   const row = rows.find((r) => r.year === s?.year);
   const mode =
@@ -141,20 +139,53 @@ function Atlas() {
     return () => window.removeEventListener("popstate", pop);
   }, []);
   useEffect(() => {
-    if (canonical && !home && window.location.href === location.href)
+    if (data && !location.searchParams.has("release_id")) {
+      client.setQueryData(["catalog", data.release.id], data);
+    }
+    if (
+      canonical &&
+      !home &&
+      window.location.href === location.href &&
+      canonical !== location.pathname + location.search
+    ) {
       window.history.replaceState(null, "", canonical);
-  }, [canonical, home, location]);
-  function go(value: Selection) {
-    window.history.pushState(null, "", link(value));
+      setUrl(new URL(window.location.href));
+    }
+  }, [canonical, home, location, data]);
+  function go(value: Selection, replace = false) {
+    const target = link(value, home ? "/explore" : location.pathname);
+    if (target === window.location.pathname + window.location.search) return;
+    if (replace) window.history.replaceState(null, "", target);
+    else window.history.pushState(null, "", target);
     setUrl(new URL(window.location.href));
-    if (!explore) {
+    if (home) {
       window.scrollTo(0, 0);
       document.querySelector<HTMLElement>("main")?.focus();
     }
   }
   function pick(p: Pair) {
-    if (data) go(sample(data.release.id, p));
+    if (!data) return;
+    if (home || !s) {
+      go(sample(data.release.id, p));
+      return;
+    }
+    if (s.reporter !== p.reporter.code)
+      announce(
+        `Reporter changed to ${p.reporter.name}. The previous supplier selection was cleared.`,
+      );
+    dispatch({ type: "pair", pair: p });
   }
+  function dispatch(action: Action, replace = false) {
+    if (s) go(reduceSelection(s, action), replace);
+  }
+  const timeline = s && (
+    <Timeline
+      s={s}
+      move={(year, replace) =>
+        dispatch({ type: "cell", partner: s.selected, year }, replace)
+      }
+    />
+  );
   const search = <Search choices={choices} onPick={pick} />;
   const header = (
     <header>
@@ -179,7 +210,13 @@ function Atlas() {
             <a
               key={path}
               aria-current={location.pathname === path ? "page" : undefined}
-              href={s ? link(s, path) : path}
+              href={
+                path === "/compare" && home && comparison
+                  ? link(comparison, path)
+                  : s
+                    ? link(s, path)
+                    : path
+              }
             >
               {label}
             </a>
@@ -224,6 +261,27 @@ function Atlas() {
       </p>
     ) : null;
   const loading = <p role="status">Loading trade data…</p>;
+  const summary = s && row && (
+    <>
+      <div className="numbers">
+        <div>
+          <small>Import share · {row.year}</small>
+          <strong>{share(row)}</strong>
+        </div>
+        <div>
+          <small>
+            Change · {s.start} to {row.year}
+          </small>
+          <strong>{change(row)}</strong>
+        </div>
+      </div>
+      {row.reason && (
+        <p role="status">
+          {detail(row)} · {row.year}
+        </p>
+      )}
+    </>
+  );
   const globe = (
     <Suspense fallback={<div className="globe" />}>
       <Globe
@@ -242,7 +300,9 @@ function Atlas() {
             <section className="hero">
               <div className="intro">
                 <h1>Explore how countries trade.</h1>
-                <p>Import shares, partners and the records behind every number.</p>
+                <p>
+                  Import shares, partners and the records behind every number.
+                </p>
                 {search}
               </div>
               {globe}
@@ -271,12 +331,6 @@ function Atlas() {
                 ))}
             </section>
           </>
-        ) : !explore ? (
-          <section className="notice">
-            <h1>{location.pathname === "/brief" ? "Briefs" : "Compare"}</h1>
-            <p>This view is coming in the next release.</p>
-            <a href={s ? link(s) : "/explore"}>Open Explore</a>
-          </section>
         ) : (
           <>
             <div className="toolbar">
@@ -298,7 +352,7 @@ function Atlas() {
                     onChange={(code) =>
                       code &&
                       code !== s.selected &&
-                      go({ ...s, partners: code, selected: code })
+                      dispatch({ type: "supplier", partner: code })
                     }
                   />
                   {(["start", "end"] as const).map((field) => (
@@ -319,188 +373,197 @@ function Atlas() {
                       onChange={(text) => {
                         const value = Number(text);
                         if (!text || value === s[field]) return;
-                        go({
-                          ...s,
-                          [field]: value,
-                          year:
-                            field === "start"
-                              ? Math.max(value, s.year)
-                              : Math.min(value, s.year),
-                        });
+                        dispatch({ type: "range", field, year: value });
                       }}
                     />
                   ))}
                 </>
               )}
             </div>
+            <span className="announcement" role="status">
+              {announcement}
+            </span>
+            {compare && s && (
+              <SupplierChoices
+                s={s}
+                suppliers={suppliers}
+                dispatch={dispatch}
+              />
+            )}
             {issue ??
-              (s && pair && row ? (
-                <article>
+              (s && pair && row && rows[0] && series.data ? (
+                <article
+                  className={
+                    brief ? "brief" : compare ? "comparison" : "exploration"
+                  }
+                >
                   <h1>
-                    {pair.reporter.name}’s goods imports from{" "}
-                    {pair.partner.name}
+                    {compare
+                      ? `Compare ${pair.reporter.name}’s suppliers`
+                      : `${pair.reporter.name}’s goods imports from ${pair.partner.name}`}
                   </h1>
-                  <div className="analysis">
-                    <figure>
-                      {globe}
-                      {fallback && (
-                        <section className="ranking">
-                          <h2>Supplier shares · {s.year}</h2>
-                          {ranked.data?.rows
-                            .filter((r) => r.year === s.year)
-                            .sort(
-                              (a, b) =>
-                                Number(b.share_pct ?? -1) -
-                                Number(a.share_pct ?? -1),
-                            )
-                            .map((r) => (
-                              <button
-                                type="button"
-                                key={r.partner}
-                                onClick={() =>
-                                  go({
-                                    ...s,
-                                    selected: r.partner,
-                                    partners: r.partner,
-                                  })
-                                }
-                              >
-                                {
-                                  suppliers.find(
-                                    (p) => p.partner.code === r.partner,
-                                  )?.partner.name
-                                }{" "}
-                                · {share(r)}
-                              </button>
-                            ))}
-                          {ranked.error && (
-                            <Button
-                              label="Retry supplier list"
-                              size="sm"
-                              onClick={() => ranked.refetch()}
-                            />
-                          )}
-                        </section>
-                      )}
-                      <figcaption>
-                        {pair.partner.name} → {pair.reporter.name} · {s.year}
-                        <br />
-                        Illustrative link between country centers, not a
-                        shipping path.
-                      </figcaption>
-                    </figure>
-                    <section className="metrics">
-                      <div className="numbers">
-                        <div>
-                          <small>Import share · {row.year}</small>
-                          <strong>{share(row)}</strong>
-                        </div>
-                        <div>
-                          <small>
-                            Change · {s.start} to {row.year}
-                          </small>
-                          <strong>{change(row)}</strong>
-                        </div>
-                      </div>
-                      {row.reason && (
-                        <p role="status">
-                          {detail(row)} · {row.year}
-                        </p>
-                      )}
-                      <dl>
-                        <dt>From {pair.partner.name}</dt>
-                        <dd>{money(row.partner_usd)}</dd>
-                        <dt>World total</dt>
-                        <dd>{money(row.world_usd)}</dd>
-                      </dl>
-                      <Suspense fallback={<div className="trend" />}>
-                        <Trend
-                          rows={rows}
-                          year={s.year}
-                          onYear={(year) => go({ ...s, year })}
-                        />
-                      </Suspense>
-                      <label className="cursor">
-                        Year{" "}
-                        <input
-                          type="range"
-                          min={s.start}
-                          max={s.end}
-                          value={s.year}
-                          onChange={(e) =>
-                            go({ ...s, year: Number(e.target.value) })
-                          }
-                        />
-                        <output>{s.year}</output>
-                      </label>
-                      <p>
-                        Import share alone cannot establish dependence, risk or
-                        causation.
+                  {compare ? (
+                    <section>
+                      <h2>
+                        {pair.partner.name} · {s.year}
+                      </h2>
+                      {summary}
+                      {timeline}
+                      <Matrix
+                        s={s}
+                        suppliers={suppliers}
+                        dispatch={dispatch}
+                        rows={series.data.rows}
+                      />
+                      <p className="matrix-note">
+                        Select a share to change the supplier and year. An em
+                        dash marks an unavailable share.
                       </p>
                     </section>
-                  </div>
-                  <section className="evidence">
-                    <h2>Source records · {s.year}</h2>
-                    <p>
-                      {mode} · Release {s.release_id} · Retrieved{" "}
-                      {data?.release.fetched_at.slice(0, 10)} UTC
-                    </p>
-                    <p>
-                      {pair.partner.name} · {row.partner_ref ?? "No record"}
-                      {" · "}
-                      World · {row.world_ref ?? "No record"}
-                    </p>
-                    <Button
-                      label="Sources and method"
-                      size="sm"
-                      onClick={() => dialog.current?.showModal()}
-                    />
-                  </section>
-                  <section className="table" aria-label="Annual values">
-                    <table>
-                      <caption>Annual goods imports · current USD</caption>
-                      <thead>
-                        <tr>
-                          {[
-                            "Year",
-                            "Supplier USD",
-                            "World USD",
-                            "Share",
-                            "Change (pp)",
-                            "Notes",
-                          ].map((h) => (
-                            <th key={h} scope="col">
-                              {h}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {rows.map((r) => (
-                          <tr
-                            key={r.year}
-                            aria-current={
-                              r.year === s.year ? "true" : undefined
+                  ) : brief ? (
+                    <>
+                      <Brief pair={pair} base={rows[0]} row={row} />
+                      {timeline}
+                    </>
+                  ) : (
+                    <div className="analysis">
+                      <figure>
+                        {globe}
+                        {fallback && (
+                          <section className="ranking">
+                            <h2>Supplier shares · {s.year}</h2>
+                            {ranked.data?.rows
+                              .filter((r) => r.year === s.year)
+                              .sort(
+                                (a, b) =>
+                                  Number(b.share_pct ?? -1) -
+                                  Number(a.share_pct ?? -1),
+                              )
+                              .map((r) => (
+                                <button
+                                  type="button"
+                                  key={r.partner}
+                                  onClick={() =>
+                                    dispatch({
+                                      type: "supplier",
+                                      partner: r.partner,
+                                    })
+                                  }
+                                >
+                                  {
+                                    suppliers.find(
+                                      (p) => p.partner.code === r.partner,
+                                    )?.partner.name
+                                  }{" "}
+                                  · {share(r)}
+                                </button>
+                              ))}
+                            {ranked.error && (
+                              <Button
+                                label="Retry supplier list"
+                                size="sm"
+                                onClick={() => ranked.refetch()}
+                              />
+                            )}
+                          </section>
+                        )}
+                        <figcaption>
+                          {pair.partner.name} → {pair.reporter.name} · {s.year}
+                          <br />
+                          Illustrative link between country centers, not a
+                          shipping path.
+                        </figcaption>
+                      </figure>
+                      <section className="metrics">
+                        {summary}
+                        <dl>
+                          <dt>From {pair.partner.name}</dt>
+                          <dd>{money(row.partner_usd)}</dd>
+                          <dt>World total</dt>
+                          <dd>{money(row.world_usd)}</dd>
+                        </dl>
+                        <Suspense fallback={<div className="trend" />}>
+                          <Trend
+                            rows={rows}
+                            year={s.year}
+                            onYear={(year) =>
+                              dispatch({
+                                type: "cell",
+                                partner: s.selected,
+                                year,
+                              })
                             }
-                          >
-                            <th scope="row">
-                              <button
-                                type="button"
-                                onClick={() => go({ ...s, year: r.year })}
-                              >
-                                {r.year}
-                              </button>
-                            </th>
-                            <td>{money(r.partner_usd)}</td>
-                            <td>{money(r.world_usd)}</td>
-                            <td>{share(r)}</td>
-                            <td>{change(r)}</td>
-                            <td>{detail(r)}</td>
+                          />
+                        </Suspense>
+                        {timeline}
+                        <p>
+                          Import share alone cannot establish dependence, risk
+                          or causation.
+                        </p>
+                      </section>
+                    </div>
+                  )}
+                  <EvidencePanel
+                    s={s}
+                    row={row}
+                    pair={pair}
+                    base={rows[0]}
+                    mode={mode}
+                    release={series.data.release}
+                  />
+                  {explore && (
+                    <section className="table" aria-label="Annual values">
+                      <table>
+                        <caption>Annual goods imports · current USD</caption>
+                        <thead>
+                          <tr>
+                            {[
+                              "Year",
+                              "Supplier USD",
+                              "World USD",
+                              "Share",
+                              "Change (pp)",
+                              "Notes",
+                            ].map((h) => (
+                              <th key={h} scope="col">
+                                {h}
+                              </th>
+                            ))}
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </section>
+                        </thead>
+                        <tbody>
+                          {rows.map((r) => (
+                            <tr
+                              key={r.year}
+                              aria-current={
+                                r.year === s.year ? "true" : undefined
+                              }
+                            >
+                              <th scope="row">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    dispatch({
+                                      type: "cell",
+                                      partner: s.selected,
+                                      year: r.year,
+                                    })
+                                  }
+                                >
+                                  {r.year}
+                                </button>
+                              </th>
+                              <td>{money(r.partner_usd)}</td>
+                              <td>{money(r.world_usd)}</td>
+                              <td>{share(r)}</td>
+                              <td>{change(r)}</td>
+                              <td>{detail(r)}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </section>
+                  )}
                 </article>
               ) : (
                 loading
