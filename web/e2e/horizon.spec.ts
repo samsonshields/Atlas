@@ -80,10 +80,12 @@ test("pinned link, keyboard cursor, back, missing value and no stale series", as
     await route.continue().catch(() => {});
   });
   const pending = page.waitForRequest("**/api/v1/series?*partners=POL*");
-  await supplier.selectOption("POL");
+  await supplier.click();
+  await page.getByRole("option", { name: "Poland" }).click();
   await pending;
   await expect(page.locator(".numbers")).toHaveCount(0);
-  await supplier.selectOption("FRA");
+  await supplier.click();
+  await page.getByRole("option", { name: "France" }).click();
   await expect(page.locator("h1")).toContainText("France");
   release();
   await page.getByRole("button", { name: "2018" }).click();

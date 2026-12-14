@@ -1,3 +1,7 @@
+import { Button } from "@astryxdesign/core/Button";
+import { Selector } from "@astryxdesign/core/Selector";
+import { Theme } from "@astryxdesign/core/theme";
+import { neutralTheme } from "@astryxdesign/theme-neutral/built";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { ApiError, useCatalog, useSeries } from "./data";
@@ -23,9 +27,11 @@ const client = new QueryClient({
 });
 export function App() {
   return (
-    <QueryClientProvider client={client}>
-      <Atlas />
-    </QueryClientProvider>
+    <Theme theme={neutralTheme} mode="light">
+      <QueryClientProvider client={client}>
+        <Atlas />
+      </QueryClientProvider>
+    </Theme>
   );
 }
 
@@ -206,12 +212,11 @@ function Atlas() {
         {catalog.error
           ? "Country search is unavailable."
           : "Could not load trade figures."}{" "}
-        <button
-          type="button"
+        <Button
+          label="Retry"
+          size="sm"
           onClick={() => (catalog.error ? catalog.refetch() : series.refetch())}
-        >
-          Retry
-        </button>
+        />
       </p>
     ) : data && !match ? (
       <p role="alert">
@@ -236,8 +241,8 @@ function Atlas() {
           <>
             <section className="hero">
               <div className="intro">
-                <h1>Atlas</h1>
-                <p>Explore how countries trade.</p>
+                <h1>Explore how countries trade.</h1>
+                <p>Import shares, partners and the records behind every number.</p>
                 {search}
               </div>
               {globe}
@@ -278,56 +283,52 @@ function Atlas() {
               {search}
               {s && pair && (
                 <>
-                  <label>
-                    Supplier
-                    <select
-                      value={s.selected}
-                      onChange={(e) =>
+                  <Selector
+                    label="Supplier"
+                    presentation="adaptive"
+                    placement="below"
+                    controlClassName="control"
+                    containerClassName="field supplier"
+                    width="100%"
+                    value={s.selected}
+                    options={suppliers.map((p) => ({
+                      value: p.partner.code,
+                      label: p.partner.name,
+                    }))}
+                    onChange={(code) =>
+                      code &&
+                      code !== s.selected &&
+                      go({ ...s, partners: code, selected: code })
+                    }
+                  />
+                  {(["start", "end"] as const).map((field) => (
+                    <Selector
+                      key={field}
+                      label={field === "start" ? "From" : "To"}
+                      presentation="adaptive"
+                      placement="below"
+                      controlClassName="control"
+                      containerClassName="field"
+                      width="100%"
+                      value={String(s[field])}
+                      options={pair.years.map((y) => ({
+                        value: String(y),
+                        label: String(y),
+                        disabled: field === "start" ? y > s.end : y < s.start,
+                      }))}
+                      onChange={(text) => {
+                        const value = Number(text);
+                        if (!text || value === s[field]) return;
                         go({
                           ...s,
-                          partners: e.target.value,
-                          selected: e.target.value,
-                        })
-                      }
-                    >
-                      {choices
-                        .filter((p) => p.reporter.code === s.reporter)
-                        .map((p) => (
-                          <option key={p.partner.code} value={p.partner.code}>
-                            {p.partner.name}
-                          </option>
-                        ))}
-                    </select>
-                  </label>
-                  {(["start", "end"] as const).map((field) => (
-                    <label key={field}>
-                      {field === "start" ? "From" : "To"}
-                      <select
-                        value={s[field]}
-                        onChange={(e) => {
-                          const value = Number(e.target.value);
-                          go({
-                            ...s,
-                            [field]: value,
-                            year:
-                              field === "start"
-                                ? Math.max(value, s.year)
-                                : Math.min(value, s.year),
-                          });
-                        }}
-                      >
-                        {pair.years.map((y) => (
-                          <option
-                            key={y}
-                            disabled={
-                              field === "start" ? y > s.end : y < s.start
-                            }
-                          >
-                            {y}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
+                          [field]: value,
+                          year:
+                            field === "start"
+                              ? Math.max(value, s.year)
+                              : Math.min(value, s.year),
+                        });
+                      }}
+                    />
                   ))}
                 </>
               )}
@@ -373,12 +374,11 @@ function Atlas() {
                               </button>
                             ))}
                           {ranked.error && (
-                            <button
-                              type="button"
+                            <Button
+                              label="Retry supplier list"
+                              size="sm"
                               onClick={() => ranked.refetch()}
-                            >
-                              Retry supplier list
-                            </button>
+                            />
                           )}
                         </section>
                       )}
@@ -450,12 +450,11 @@ function Atlas() {
                       {" · "}
                       World · {row.world_ref ?? "No record"}
                     </p>
-                    <button
-                      type="button"
+                    <Button
+                      label="Sources and method"
+                      size="sm"
                       onClick={() => dialog.current?.showModal()}
-                    >
-                      Sources and method
-                    </button>
+                    />
                   </section>
                   <section className="table" aria-label="Annual values">
                     <table>
@@ -509,9 +508,13 @@ function Atlas() {
           </>
         )}
       </main>
-      <dialog ref={dialog} aria-labelledby="source-title">
+      <dialog
+        ref={dialog}
+        className="source-dialog"
+        aria-labelledby="source-title"
+      >
         <form method="dialog">
-          <button type="submit">Close</button>
+          <Button type="submit" label="Close" variant="ghost" size="sm" />
         </form>
         <h2 id="source-title">Sources and method</h2>
         {data ? (
@@ -544,8 +547,8 @@ function Atlas() {
           <p>Release details unavailable.</p>
         )}
         <p>
-          Generalized Natural Earth coastlines omit some islands. The homepage
-          mesh is decorative.
+          Generalized Natural Earth coastlines omit some islands. The globe
+          shows land shapes only and encodes no trade values.
         </p>
       </dialog>
     </div>
