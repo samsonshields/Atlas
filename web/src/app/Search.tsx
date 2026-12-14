@@ -1,3 +1,4 @@
+import { Button } from "@astryxdesign/core/Button";
 import { useRef, useState } from "react";
 import { matches, type Pair } from "./selection";
 
@@ -111,9 +112,12 @@ export function Search({
           }
         }}
       />
-      <button type="submit" aria-label="Search" disabled={!choices.length}>
-        <Arrow />
-      </button>
+      <Button
+        type="submit"
+        variant="primary"
+        label="Search"
+        isDisabled={!choices.length}
+      />
       <div className="results" hidden={!open}>
         <div id="pairs" role="listbox" aria-label="Trade pairs">
           {options.map((p, i) => (

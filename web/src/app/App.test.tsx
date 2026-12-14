@@ -9,7 +9,10 @@ test("the shell identifies ATLAS and labels synthetic data", () => {
   const container = document.createElement("div");
   const root = createRoot(container);
   flushSync(() => root.render(<App />));
-  expect(container.querySelector("main h1")?.textContent).toBe("Atlas");
+  expect(container.querySelector(".brand")?.textContent).toBe("Atlas");
+  expect(container.querySelector("main h1")?.textContent).toBe(
+    "Explore how countries trade.",
+  );
   expect(container.querySelector(".mode")?.textContent).toBe(
     "Sample data · Synthetic",
   );
