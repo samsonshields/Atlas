@@ -111,17 +111,6 @@ def test_canonical_order() -> None:
     assert query.partners == "CHN,USA"
 
 
-def test_t01_stubs() -> None:
-    for path in [
-        "catalog",
-        f"series?{VALID}",
-        f"export.csv?{VALID}",
-        f"evidence?{BASE}&partner=CHN&year=2023",
-    ]:
-        assert get(path).status_code == 501
-    assert get("ready").status_code == 503
-
-
 def test_reported_zero_is_distinct_from_missing() -> None:
     data = json.loads((GOLDENS / "gap.json").read_text())
     data.update(partner_usd="0.00", partner_ref="demo-zero")
@@ -132,3 +121,15 @@ def test_reported_zero_is_distinct_from_missing() -> None:
     for amount in [0, "-1.00", "1.001"]:
         with pytest.raises(ValidationError):
             SeriesRow.model_validate({**data, "partner_usd": amount})
+
+
+def test_storage_unavailable(monkeypatch: pytest.MonkeyPatch) -> None:
+    def unavailable() -> None:
+        raise OSError("offline")
+
+    monkeypatch.setattr("atlas.routes.engine", unavailable)
+    for path in ["ready", "catalog", f"series?{VALID}"]:
+        response = get(path)
+        assert response.status_code == 503
+        assert Error.model_validate(response.json()).code == "not_ready"
+    assert get("health").status_code == 200

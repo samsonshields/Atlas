@@ -1,11 +1,13 @@
 import { spawn } from "node:child_process";
 
 const port = process.env.ATLAS_API_PORT ?? "8000";
+console.log("ATLAS web app   http://127.0.0.1:5173/");
+console.log(`ATLAS API docs  http://127.0.0.1:${port}/docs`);
 const options = { stdio: "inherit" };
 const api = spawn(".venv/bin/uvicorn", [
   "atlas.main:app", "--app-dir", "api", "--host", "127.0.0.1", "--port", port,
 ], options);
-const web = spawn("node_modules/.bin/vite", [], {
+const web = spawn("node_modules/.bin/vite", ["--clearScreen", "false"], {
   ...options,
   cwd: "web",
   env: { ...process.env, ATLAS_API_PORT: port },
