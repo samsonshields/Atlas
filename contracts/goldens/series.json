@@ -1,0 +1,183 @@
+{
+  "release": {
+    "id": "demo-v1",
+    "mode": "synthetic",
+    "provider": "ATLAS demo",
+    "fetched_at": "2024-01-01T00:00:00Z",
+    "published_at": "2024-01-02T00:00:00Z",
+    "manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "adapter_version": "1",
+    "status": "published"
+  },
+  "unit": "USD",
+  "rows": [
+    {
+      "reporter": "DEU",
+      "partner": "CHN",
+      "year": 2010,
+      "partner_usd": "82000000000.00",
+      "world_usd": "1000000000000.00",
+      "share_pct": "8.200000",
+      "delta_pp": "0.000000",
+      "reason": null,
+      "partner_ref": "demo-p10",
+      "world_ref": "demo-w10"
+    },
+    {
+      "reporter": "DEU",
+      "partner": "CHN",
+      "year": 2011,
+      "partner_usd": "87000000000.00",
+      "world_usd": "1000000000000.00",
+      "share_pct": "8.700000",
+      "delta_pp": "0.500000",
+      "reason": null,
+      "partner_ref": "demo-p11",
+      "world_ref": "demo-w11"
+    },
+    {
+      "reporter": "DEU",
+      "partner": "CHN",
+      "year": 2012,
+      "partner_usd": "86000000000.00",
+      "world_usd": "1000000000000.00",
+      "share_pct": "8.600000",
+      "delta_pp": "0.400000",
+      "reason": null,
+      "partner_ref": "demo-p12",
+      "world_ref": "demo-w12"
+    },
+    {
+      "reporter": "DEU",
+      "partner": "CHN",
+      "year": 2013,
+      "partner_usd": "90000000000.00",
+      "world_usd": "1000000000000.00",
+      "share_pct": "9.000000",
+      "delta_pp": "0.800000",
+      "reason": null,
+      "partner_ref": "demo-p13",
+      "world_ref": "demo-w13"
+    },
+    {
+      "reporter": "DEU",
+      "partner": "CHN",
+      "year": 2014,
+      "partner_usd": "94000000000.00",
+      "world_usd": "1000000000000.00",
+      "share_pct": "9.400000",
+      "delta_pp": "1.200000",
+      "reason": null,
+      "partner_ref": "demo-p14",
+      "world_ref": "demo-w14"
+    },
+    {
+      "reporter": "DEU",
+      "partner": "CHN",
+      "year": 2015,
+      "partner_usd": "92000000000.00",
+      "world_usd": "1000000000000.00",
+      "share_pct": "9.200000",
+      "delta_pp": "1.000000",
+      "reason": null,
+      "partner_ref": "demo-p15",
+      "world_ref": "demo-w15"
+    },
+    {
+      "reporter": "DEU",
+      "partner": "CHN",
+      "year": 2016,
+      "partner_usd": "97000000000.00",
+      "world_usd": "1000000000000.00",
+      "share_pct": "9.700000",
+      "delta_pp": "1.500000",
+      "reason": null,
+      "partner_ref": "demo-p16",
+      "world_ref": "demo-w16"
+    },
+    {
+      "reporter": "DEU",
+      "partner": "CHN",
+      "year": 2017,
+      "partner_usd": "100000000000.00",
+      "world_usd": "1000000000000.00",
+      "share_pct": "10.000000",
+      "delta_pp": "1.800000",
+      "reason": null,
+      "partner_ref": "demo-p17",
+      "world_ref": "demo-w17"
+    },
+    {
+      "reporter": "DEU",
+      "partner": "CHN",
+      "year": 2018,
+      "partner_usd": "103000000000.00",
+      "world_usd": "1000000000000.00",
+      "share_pct": "10.300000",
+      "delta_pp": "2.100000",
+      "reason": null,
+      "partner_ref": "demo-p18",
+      "world_ref": "demo-w18"
+    },
+    {
+      "reporter": "DEU",
+      "partner": "CHN",
+      "year": 2019,
+      "partner_usd": "101000000000.00",
+      "world_usd": "1000000000000.00",
+      "share_pct": "10.100000",
+      "delta_pp": "1.900000",
+      "reason": null,
+      "partner_ref": "demo-p19",
+      "world_ref": "demo-w19"
+    },
+    {
+      "reporter": "DEU",
+      "partner": "CHN",
+      "year": 2020,
+      "partner_usd": "115000000000.00",
+      "world_usd": "1000000000000.00",
+      "share_pct": "11.500000",
+      "delta_pp": "3.300000",
+      "reason": null,
+      "partner_ref": "demo-p20",
+      "world_ref": "demo-w20"
+    },
+    {
+      "reporter": "DEU",
+      "partner": "CHN",
+      "year": 2021,
+      "partner_usd": "121000000000.00",
+      "world_usd": "1000000000000.00",
+      "share_pct": "12.100000",
+      "delta_pp": "3.900000",
+      "reason": null,
+      "partner_ref": "demo-p21",
+      "world_ref": "demo-w21"
+    },
+    {
+      "reporter": "DEU",
+      "partner": "CHN",
+      "year": 2022,
+      "partner_usd": "136000000000.00",
+      "world_usd": "1000000000000.00",
+      "share_pct": "13.600000",
+      "delta_pp": "5.400000",
+      "reason": null,
+      "partner_ref": "demo-p22",
+      "world_ref": "demo-w22"
+    },
+    {
+      "reporter": "DEU",
+      "partner": "CHN",
+      "year": 2023,
+      "partner_usd": "148800000000.00",
+      "world_usd": "1200000000000.00",
+      "share_pct": "12.400000",
+      "delta_pp": "4.200000",
+      "reason": null,
+      "partner_ref": "demo-p23",
+      "world_ref": "demo-w23"
+    }
+  ]
+}

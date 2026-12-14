@@ -1,0 +1,47 @@
+{
+  "release": {
+    "id": "demo-v1",
+    "mode": "synthetic",
+    "provider": "ATLAS demo",
+    "fetched_at": "2024-01-01T00:00:00Z",
+    "published_at": "2024-01-02T00:00:00Z",
+    "manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "adapter_version": "1",
+    "status": "published"
+  },
+  "reporter": "DEU",
+  "year": 2023,
+  "partner": {
+    "code": "CHN",
+    "usd": "148800000000.00",
+    "source_id": "demo-p23",
+    "flags": [],
+    "reason": null
+  },
+  "world": {
+    "code": "WLD",
+    "usd": "1200000000000.00",
+    "source_id": "demo-w23",
+    "flags": [],
+    "reason": null
+  },
+  "sources": [
+    {
+      "id": "demo-p23",
+      "release_id": "demo-v1",
+      "public_url": null,
+      "retrieved_at": "2024-01-01T00:00:00Z",
+      "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "license_note": "Invented sample"
+    },
+    {
+      "id": "demo-w23",
+      "release_id": "demo-v1",
+      "public_url": null,
+      "retrieved_at": "2024-01-01T00:00:00Z",
+      "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "license_note": "Invented sample"
+    }
+  ],
+  "method": "100 \u00d7 partner USD / world USD"
+}

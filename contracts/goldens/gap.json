@@ -1,0 +1,12 @@
+{
+  "reporter": "DEU",
+  "partner": "FRA",
+  "year": 2018,
+  "partner_usd": null,
+  "world_usd": "1000000000000.00",
+  "share_pct": null,
+  "delta_pp": null,
+  "reason": "missing_partner",
+  "partner_ref": null,
+  "world_ref": "demo-w18"
+}

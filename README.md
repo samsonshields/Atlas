@@ -21,7 +21,7 @@ Open [ATLAS](http://127.0.0.1:5173/) and [proxied health](http://127.0.0.1:5173/
 | Task | Underlying commands |
 | --- | --- |
 | doctor | `uv --version`, `uv python find 3.12`, `node --version`, `npm --version`, `docker compose version` |
-| install | `uv sync --locked`, `npm --prefix web ci` |
-| check | `.venv/bin/ruff check api tests`, `.venv/bin/mypy api tests`, then `npm --prefix web run` with `lint`, `typecheck` and `build` |
+| install | `uv sync --locked`, `npm --prefix web ci`, `npm --prefix contracts ci` |
+| check | `make contracts-check`, `.venv/bin/ruff check api tests contracts/generate.py`, `.venv/bin/mypy api tests contracts/generate.py`, then `npm --prefix web run` with `lint`, `typecheck` and `build` |
 | test | `.venv/bin/pytest -q` and `npm --prefix web test` (Vitest with jsdom) |
 | dev | `node --env-file-if-exists=.env infra/dev.mjs` runs Uvicorn on 127.0.0.1:8000 and Vite on 127.0.0.1:5173 with an /api proxy |
