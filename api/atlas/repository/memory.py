@@ -58,3 +58,9 @@ class MemoryReader:
 
     def source(self, source_id: str) -> Source:
         return self._sources[source_id].model_copy(deep=True)
+
+    def observations(self) -> list[Observation]:
+        return [row.model_copy(deep=True) for row in self._rows.values()]
+
+    def sources(self) -> list[Source]:
+        return [self.source(key) for key in self._sources]

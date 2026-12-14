@@ -306,6 +306,13 @@ export interface operations {
                     "application/json": components["schemas"]["Catalog"];
                 };
             };
+            /** @description Unchanged response */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             /** @description Unknown release */
             404: {
                 headers: {
@@ -333,8 +340,8 @@ export interface operations {
                     "application/json": components["schemas"]["Error"];
                 };
             };
-            /** @description Temporary T01 stub */
-            501: {
+            /** @description Database or default release unavailable */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -367,6 +374,13 @@ export interface operations {
                     "application/json": components["schemas"]["Evidence"];
                 };
             };
+            /** @description Unchanged response */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             /** @description Unknown release */
             404: {
                 headers: {
@@ -394,8 +408,8 @@ export interface operations {
                     "application/json": components["schemas"]["Error"];
                 };
             };
-            /** @description Temporary T01 stub */
-            501: {
+            /** @description Database or default release unavailable */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -429,6 +443,13 @@ export interface operations {
                     "text/csv": string;
                 };
             };
+            /** @description Unchanged response */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             /** @description Unknown release */
             404: {
                 headers: {
@@ -456,8 +477,8 @@ export interface operations {
                     "application/json": components["schemas"]["Error"];
                 };
             };
-            /** @description Temporary T01 stub */
-            501: {
+            /** @description Database or default release unavailable */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -540,6 +561,13 @@ export interface operations {
                     "application/json": components["schemas"]["Series"];
                 };
             };
+            /** @description Unchanged response */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             /** @description Unknown release */
             404: {
                 headers: {
@@ -567,8 +595,8 @@ export interface operations {
                     "application/json": components["schemas"]["Error"];
                 };
             };
-            /** @description Temporary T01 stub */
-            501: {
+            /** @description Database or default release unavailable */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

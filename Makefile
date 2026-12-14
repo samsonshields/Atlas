@@ -5,7 +5,7 @@ doctor:
 	uv python find 3.12
 	node --version
 	npm --version
-	@docker compose version || echo "Docker Compose is needed starting at T03"
+	docker compose version
 
 install:
 	uv sync --locked
@@ -31,3 +31,19 @@ contracts:
 
 contracts-check:
 	PYTHONPATH=api .venv/bin/python contracts/generate.py --check
+
+.PHONY: db migrate seed integration
+db: .env.atlas-db
+	docker compose -f infra/compose.yaml up -d --wait db
+
+.env.atlas-db:
+	umask 077 && .venv/bin/python -c 'import secrets; open(".env.atlas-db", "x").write(secrets.token_hex(32))'
+
+migrate: db
+	PYTHONPATH=api .venv/bin/python -m atlas.db migrate
+
+seed: migrate
+	PYTHONPATH=api .venv/bin/python -m atlas.db seed
+
+integration: db
+	ATLAS_INTEGRATION=1 .venv/bin/pytest -q tests/integration

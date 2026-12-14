@@ -623,6 +623,9 @@
             },
             "description": "Successful Response"
           },
+          "304": {
+            "description": "Unchanged response"
+          },
           "404": {
             "content": {
               "application/json": {
@@ -653,7 +656,7 @@
             },
             "description": "Invalid selection"
           },
-          "501": {
+          "503": {
             "content": {
               "application/json": {
                 "schema": {
@@ -661,13 +664,10 @@
                 }
               }
             },
-            "description": "Temporary T01 stub"
+            "description": "Database or default release unavailable"
           }
         },
-        "summary": "Catalog",
-        "tags": [
-          "T01 contract stubs"
-        ]
+        "summary": "Catalog"
       }
     },
     "/api/v1/evidence": {
@@ -728,6 +728,9 @@
             },
             "description": "Successful Response"
           },
+          "304": {
+            "description": "Unchanged response"
+          },
           "404": {
             "content": {
               "application/json": {
@@ -758,7 +761,7 @@
             },
             "description": "Invalid selection"
           },
-          "501": {
+          "503": {
             "content": {
               "application/json": {
                 "schema": {
@@ -766,13 +769,10 @@
                 }
               }
             },
-            "description": "Temporary T01 stub"
+            "description": "Database or default release unavailable"
           }
         },
-        "summary": "Evidence",
-        "tags": [
-          "T01 contract stubs"
-        ]
+        "summary": "Evidence"
       }
     },
     "/api/v1/export.csv": {
@@ -844,6 +844,9 @@
             },
             "description": "Successful Response"
           },
+          "304": {
+            "description": "Unchanged response"
+          },
           "404": {
             "content": {
               "application/json": {
@@ -874,7 +877,7 @@
             },
             "description": "Invalid selection"
           },
-          "501": {
+          "503": {
             "content": {
               "application/json": {
                 "schema": {
@@ -882,13 +885,10 @@
                 }
               }
             },
-            "description": "Temporary T01 stub"
+            "description": "Database or default release unavailable"
           }
         },
-        "summary": "Export Csv",
-        "tags": [
-          "T01 contract stubs"
-        ]
+        "summary": "Export Csv"
       }
     },
     "/api/v1/health": {
@@ -934,10 +934,7 @@
             "description": "Service Unavailable"
           }
         },
-        "summary": "Ready",
-        "tags": [
-          "T01 contract stubs"
-        ]
+        "summary": "Ready"
       }
     },
     "/api/v1/series": {
@@ -1009,6 +1006,9 @@
             },
             "description": "Successful Response"
           },
+          "304": {
+            "description": "Unchanged response"
+          },
           "404": {
             "content": {
               "application/json": {
@@ -1039,7 +1039,7 @@
             },
             "description": "Invalid selection"
           },
-          "501": {
+          "503": {
             "content": {
               "application/json": {
                 "schema": {
@@ -1047,13 +1047,10 @@
                 }
               }
             },
-            "description": "Temporary T01 stub"
+            "description": "Database or default release unavailable"
           }
         },
-        "summary": "Series",
-        "tags": [
-          "T01 contract stubs"
-        ]
+        "summary": "Series"
       }
     }
   }
