@@ -16,6 +16,7 @@ class MemoryReader:
     ) -> None:
         self._release = release.model_copy(deep=True)
         self._coverage = frozenset(coverage)
+        reporters = {reporter for reporter, _ in self._coverage}
         self._sources: dict[str, Source] = {}
         self._rows: dict[tuple[str, str, int], Observation] = {}
         for source in sources:
@@ -26,8 +27,7 @@ class MemoryReader:
             if row.release_id != release.id or row.source_id not in self._sources:
                 raise ValueError("Unresolved source for this release")
             if not self.supports(row.reporter, row.partner) and not (
-                row.partner == "WLD"
-                and any(r == row.reporter for r, _ in self._coverage)
+                row.partner == "WLD" and row.reporter in reporters
             ):
                 raise ValueError("Unsupported reporter or partner")
             key = (row.reporter, row.partner, row.year)

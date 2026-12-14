@@ -3,7 +3,7 @@ import { Selector } from "@astryxdesign/core/Selector";
 import { Theme } from "@astryxdesign/core/theme";
 import { neutralTheme } from "@astryxdesign/theme-neutral/built";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Brief } from "../features/brief/Brief";
 import { Matrix, SupplierChoices } from "../features/compare/Compare";
 import { EvidencePanel } from "../features/evidence/Evidence";
@@ -123,7 +123,12 @@ function Atlas() {
     compare && !location.searchParams.has("partners") ? comparison : initial;
   const series = useSeries(s);
   const ranked = useSeries(fallback && explore ? comparison : undefined);
-  const rows = series.data?.rows.filter((r) => r.partner === s?.selected) ?? [];
+  // Keep the array stable across unrelated renders: Trend rebuilds its chart when it changes.
+  const selected = s?.selected;
+  const rows = useMemo(
+    () => series.data?.rows.filter((r) => r.partner === selected) ?? [],
+    [series.data, selected],
+  );
   const row = rows.find((r) => r.year === s?.year);
   const mode =
     data?.release.mode === "observed"
