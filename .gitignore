@@ -1,0 +1,4 @@
+.DS_Store
+/archive/packages/
+.env
+.env.local
