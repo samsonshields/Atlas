@@ -1,0 +1,16 @@
+**
+!pyproject.toml
+!uv.lock
+!api/atlas/**/*.py
+!api/migrations/**/*.py
+!contracts/fixtures/synthetic/observations.csv
+!web/package.json
+!web/package-lock.json
+!web/index.html
+!web/mesh.ts
+!web/vite.config.ts
+!web/tsconfig.json
+!web/src/**/*.ts
+!web/src/**/*.tsx
+!web/src/**/*.css
+!web/land-110m.json

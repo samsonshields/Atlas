@@ -1,7 +1,9 @@
 import { defineConfig } from "@playwright/test";
 
 const acceptance = process.env.ATLAS_ACCEPTANCE === "1";
-const baseURL = acceptance ? "http://127.0.0.1:4173" : "http://127.0.0.1:5173";
+const release = process.env.ATLAS_RELEASE_PORT;
+const port = release ? Number(release) : acceptance ? 4173 : 5173;
+const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
   testDir: "e2e",
@@ -22,7 +24,7 @@ export default defineConfig({
       },
       { name: "regression", testDir: "e2e" },
     ],
-    webServer: [
+    webServer: release ? [] : [
       {
         command:
           "../.venv/bin/uvicorn atlas.main:app --app-dir ../api --host 127.0.0.1 --port 18006",

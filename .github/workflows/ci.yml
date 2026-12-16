@@ -1,0 +1,24 @@
+name: ATLAS synthetic acceptance
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.13.11"
+      - run: uv python install 3.12
+      - run: make install
+      - run: make ci
+      - run: make rc-build rc-init rc-up rc-check rc-browser rc-restore-check
+      - if: always()
+        run: make rc-stop
