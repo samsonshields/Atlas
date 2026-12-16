@@ -16,8 +16,8 @@ dev:
 	node --env-file-if-exists=.env infra/dev.mjs
 
 check: contracts-check build
-	.venv/bin/ruff check api tests contracts/generate.py
-	.venv/bin/mypy api tests contracts/generate.py
+	.venv/bin/ruff check api ingest tests contracts/generate.py
+	.venv/bin/mypy api ingest tests contracts/generate.py
 	npm --prefix web run lint
 	npm --prefix web run typecheck
 
@@ -56,3 +56,14 @@ e2e: seed build
 	ATLAS_ACCEPTANCE=1 npm --prefix web run e2e
 
 ci: check test integration e2e
+
+.PHONY: import
+export INPUT DRY_RUN
+import:
+	.venv/bin/python -m ingest
+
+.PHONY: bench
+bench: seed
+	npm --prefix web run build -- --manifest
+	web/node_modules/.bin/biome lint tests/bench/*.cjs
+	web/node_modules/.bin/playwright test -c tests/bench/playwright.config.cjs
