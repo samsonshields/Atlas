@@ -16,8 +16,8 @@ dev:
 	node --env-file-if-exists=.env infra/dev.mjs
 
 check: contracts-check build
-	.venv/bin/ruff check api ingest tests contracts/generate.py
-	.venv/bin/mypy api ingest tests contracts/generate.py
+	.venv/bin/ruff check api ingest tests contracts/generate.py infra/smoke.py
+	.venv/bin/mypy api ingest tests contracts/generate.py infra/smoke.py
 	npm --prefix web run lint
 	npm --prefix web run typecheck
 
@@ -67,3 +67,31 @@ bench: seed
 	npm --prefix web run build -- --manifest
 	web/node_modules/.bin/biome lint tests/bench/*.cjs
 	web/node_modules/.bin/playwright test -c tests/bench/playwright.config.cjs
+
+RC = docker compose -f infra/release.yaml
+.PHONY: rc-build rc-init rc-up rc-check rc-stop
+rc-build:
+	sh infra/prepare.sh
+	$(RC) build app
+
+rc-init:
+	$(RC) up -d --wait db
+	$(RC) run --rm operator migrate
+	$(RC) run --rm operator seed
+	$(RC) exec -T db psql -v ON_ERROR_STOP=1 -U atlas -d atlas -c 'GRANT SELECT ON country, release, active_release, source, observation TO atlas_reader'
+
+rc-up:
+	$(RC) up -d --no-build --wait app
+
+rc-check:
+	.venv/bin/python infra/smoke.py
+
+rc-stop:
+	$(RC) down
+
+.PHONY: rc-browser rc-restore-check
+rc-browser:
+	ATLAS_ACCEPTANCE=1 ATLAS_RELEASE_PORT=$${ATLAS_HTTP_PORT:-18080} npm --prefix web run e2e
+
+rc-restore-check:
+	sh infra/restore-check.sh
