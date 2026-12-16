@@ -13,6 +13,7 @@ In the sample, China’s share of German goods imports rose from **8.2% to 12.4%
 With Docker running, use `make rc-build`, `make rc-init`, then `make rc-up`.
 Open the [local release](http://127.0.0.1:18080/) or the [pinned Germany–China view](http://127.0.0.1:18080/explore?release_id=demo-v1&reporter=DEU&partners=CHN&selected=CHN&start=2010&end=2023&year=2023).
 Use `make rc-stop` to stop the release while keeping its database.
+Run `make rc-check` for the API and CSV checks, `make rc-browser` for the browser suite, and `make rc-restore-check` to rehearse recovery in a separate database. These checks require the development dependencies below. This release contains only invented trade values.
 The pull-request workflow tests the synthetic demo without publishing an image.
 
 ## Feature tour
@@ -84,3 +85,9 @@ PostgreSQL listens on 127.0.0.1:55432. Keep the automatically generated, ignored
 | check | `make contracts-check`, `make build`, `.venv/bin/ruff check api ingest tests contracts/generate.py infra/smoke.py`, `.venv/bin/mypy api ingest tests contracts/generate.py infra/smoke.py`, then `npm --prefix web run` with `lint` and `typecheck` |
 | test | `.venv/bin/pytest -q` and `npm --prefix web test` (Vitest with jsdom) |
 | dev | `node --env-file-if-exists=.env infra/dev.mjs` runs Uvicorn on 127.0.0.1:8000 and Vite on 127.0.0.1:5173 with an /api proxy |
+
+## Data and attribution
+
+The [OpenAPI contract](contracts/openapi.json) describes the API. Run `make contracts` after changing API schemas and `make contracts-check` to verify the generated client.
+
+The globe uses [Natural Earth 1:110m land polygons](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson), rounded and converted to a one-degree grid at build time. The simplified coastline omits some islands. The lines between country centers illustrate trade relationships, not shipping routes.

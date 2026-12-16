@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 
-// Natural Earth 1:110m land polygons.
+// Rasterize the bundled Natural Earth 1:110m land polygons at build time.
 export function mesh() {
   const land: number[][][][] = JSON.parse(
     readFileSync(new URL("./land-110m.json", import.meta.url), "utf8"),

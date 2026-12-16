@@ -1,5 +1,4 @@
 .DS_Store
-/archive/packages/
 .env
 .env.local
 .env.*
@@ -14,3 +13,31 @@ __pycache__/
 .ruff_cache/
 node_modules/
 web/dist/
+
+# Local working documents, design studies and agent configuration
+/archive/
+/internal/
+/.agents/
+/.claude/
+/.codex/
+AGENTS.md
+CLAUDE.md
+/START.md
+/contracts/**/README.md
+
+# Keep only the public README screenshots under docs.
+/docs/*
+!/docs/review/
+/docs/review/*
+!/docs/review/brief-1440.png
+!/docs/review/brief-390.png
+!/docs/review/compare-1440.png
+!/docs/review/compare-390.png
+!/docs/review/evidence-1440.png
+!/docs/review/evidence-390.png
+!/docs/review/explore-1440.png
+!/docs/review/explore-390.png
+!/docs/review/explore-overview.png
+!/docs/review/home-1440.png
+!/docs/review/home-390.png
+!/docs/review/search.png
