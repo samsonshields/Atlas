@@ -1,0 +1,5 @@
+mode,source_id,reporter,partner,year,frequency,flow,commodity,transport,customs,secondary_partner,unit,usd,reason
+synthetic,demo-p10,DEU,CHN,2010,annual,imports,TOTAL,total,total,total,current USD,82000000000.00,
+synthetic,demo-w10,DEU,WLD,2010,annual,imports,TOTAL,total,total,total,current USD,1000000000000.00,
+synthetic,demo-p23,DEU,CHN,2023,annual,imports,TOTAL,total,total,total,current USD,148800000000.00,
+synthetic,demo-w23,DEU,WLD,2023,annual,imports,TOTAL,total,total,total,current USD,1200000000000.00,
