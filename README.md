@@ -1,6 +1,6 @@
 # ATLAS
 
-ATLAS lets you compare import suppliers over time and trace each percentage back to the two dollar amounts behind it. The **T09 release candidate uses synthetic data** for Germany and five suppliers from 2010 through 2023. It runs locally without API keys.
+ATLAS lets users compare import suppliers over time and trace each percentage back to the two dollar amounts behind it. The initial public release uses synthetic for Germany and five suppliers from 2010 through 2023. It runs locally without API keys.
 
 [Run locally](#synthetic-release-candidate) · [Feature tour](#feature-tour) · [Mobile views](#mobile-views) · [Developer setup](#development)
 
