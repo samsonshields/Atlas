@@ -178,6 +178,12 @@ class SeriesRow(Model):
     world_usd: Money | None
     share_pct: Percent | None
     delta_pp: Points | None
+    share_pct_display: (
+        Annotated[str, Field(pattern=r"^(100\.0|[0-9]{1,2}\.[0-9])$")] | None
+    )
+    delta_pp_display: (
+        Annotated[str, Field(pattern=r"^-?(100\.0|[0-9]{1,2}\.[0-9])$")] | None
+    )
     reason: Reason | None
     partner_ref: Id | None
     world_ref: Id | None
@@ -205,6 +211,10 @@ class SeriesRow(Model):
                 raise ValueError("Expected zero_world")
         elif self.share_pct is None:
             raise ValueError("Complete inputs require a share")
+        if (self.share_pct is None) != (self.share_pct_display is None) or (
+            self.delta_pp is None
+        ) != (self.delta_pp_display is None):
+            raise ValueError("Display values must match metric availability")
         if self.share_pct is None:
             if self.reason in (None, "missing_start") or self.delta_pp is not None:
                 raise ValueError("A gap requires a reason and null delta")

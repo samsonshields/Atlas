@@ -145,6 +145,31 @@ def test_half_up_and_no_double_rounding() -> None:
     assert series(reader, query(end=2010)).rows[0].share_pct == "0.000001"
 
 
+@pytest.mark.parametrize(
+    "amount, share, change",
+    [
+        ("8249999.70", "8.2", "4.2"),
+        ("8250000.00", "8.3", "4.3"),
+        ("16750000.30", "16.8", "-4.2"),
+        ("16750000.00", "16.8", "-4.3"),
+    ],
+)
+def test_display_rounds_independently_of_wire_precision(
+    amount: str, share: str, change: str
+) -> None:
+    negative = change.startswith("-")
+    reader = isolated(
+        record("CHN", "21000000.00" if negative else "4000000.00"),
+        record("WLD", "100000000.00"),
+        record("CHN", amount, 2011),
+        record("WLD", "100000000.00", 2011),
+    )
+    row = series(reader, query(end=2011)).rows[-1]
+    assert row.share_pct == ("16.750000" if negative else "8.250000")
+    assert row.delta_pp == ("-4.250000" if negative else "4.250000")
+    assert (row.share_pct_display, row.delta_pp_display) == (share, change)
+
+
 def test_reject_invalid_inputs() -> None:
     p = record("CHN", "2.00")
     with pytest.raises(ValueError, match="Duplicate observation"):

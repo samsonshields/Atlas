@@ -466,6 +466,18 @@
             ],
             "title": "Delta Pp"
           },
+          "delta_pp_display": {
+            "anyOf": [
+              {
+                "pattern": "^-?(100\\.0|[0-9]{1,2}\\.[0-9])$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delta Pp Display"
+          },
           "partner": {
             "pattern": "^[A-Z]{3}$",
             "title": "Partner",
@@ -534,6 +546,18 @@
             ],
             "title": "Share Pct"
           },
+          "share_pct_display": {
+            "anyOf": [
+              {
+                "pattern": "^(100\\.0|[0-9]{1,2}\\.[0-9])$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Share Pct Display"
+          },
           "world_ref": {
             "anyOf": [
               {
@@ -574,6 +598,8 @@
           "world_usd",
           "share_pct",
           "delta_pp",
+          "share_pct_display",
+          "delta_pp_display",
           "reason",
           "partner_ref",
           "world_ref"

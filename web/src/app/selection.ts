@@ -105,31 +105,22 @@ export function matches(list: Pair[], term: string) {
     });
   });
 }
+// Keep API digits as text. Only add units, signs and grouping separators.
 export function share(row?: Row) {
-  return row?.share_pct == null
-    ? "—"
-    : `${decimal.format(Number(row.share_pct))}%`;
+  return row?.share_pct_display == null ? "—" : `${row.share_pct_display}%`;
 }
 
-const decimal = new Intl.NumberFormat("en-US", {
-  minimumFractionDigits: 1,
-  maximumFractionDigits: 1,
-});
-const usd = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 2,
-  minimumFractionDigits: 0,
-});
 export function money(value: string | null) {
   if (value === null) return "—";
   const [dollars, cents] = value.split(".");
-  return usd.format(BigInt(dollars)) + (cents === "00" ? "" : `.${cents}`);
+  const grouped = dollars.replace(/\B(?=(\d{3})+$)/g, ",");
+  return `$${grouped}${cents === "00" ? "" : `.${cents}`}`;
 }
 export function change(row: Row) {
-  if (row.delta_pp === null) return "—";
-  const n = Number(row.delta_pp);
-  return `${(n > 0 ? "+" : "") + decimal.format(n)} pp`;
+  const delta = row.delta_pp_display;
+  if (delta === null) return "—";
+  const sign = delta === "0.0" || delta.startsWith("-") ? "" : "+";
+  return `${sign}${delta} pp`;
 }
 export function detail(row: Row) {
   return row.reason?.replaceAll("_", " ") ?? "";
