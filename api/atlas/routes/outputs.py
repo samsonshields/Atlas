@@ -51,7 +51,7 @@ def export(reader: Reader, result: Series) -> str:
 
     stream = StringIO(newline="")
     writer = csv.writer(stream)
-    columns = [name for name in SeriesRow.model_fields if not name.endswith("_display")]
+    columns = list(SeriesRow.model_fields)
     writer.writerow(
         [
             "release_id",
