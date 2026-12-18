@@ -14,7 +14,7 @@ def test_same_origin_routes_and_redaction(
 ) -> None:
     (tmp_path / "assets").mkdir()
     (tmp_path / "assets/main.js").write_text("const ok=true")
-    (tmp_path / "index.html").write_text("<title>ATLAS</title>")
+    (tmp_path / "index.html").write_text("<title>Stelline</title>")
     app = create_app(tmp_path)
 
     @app.get("/fail")
@@ -33,7 +33,7 @@ def test_same_origin_routes_and_redaction(
         return asyncio.run(get(url))
 
     for route in ("/", "/explore", "/compare", "/brief"):
-        assert request(route).text == "<title>ATLAS</title>"
+        assert request(route).text == "<title>Stelline</title>"
     assert request("/assets/main.js").text == "const ok=true"
     for route in ("/api/nope", "/.env", "/docs", "/assets/unknown"):
         assert request(route).status_code == 404

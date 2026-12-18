@@ -1,4 +1,4 @@
-"""ATLAS v1 wire types and internal capture records."""
+"""Stelline v1 wire types and internal capture records."""
 
 from datetime import timedelta
 from typing import Annotated, Literal, Self

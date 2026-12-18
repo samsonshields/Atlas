@@ -1,4 +1,4 @@
-name: ATLAS synthetic acceptance
+name: Stelline synthetic acceptance
 on: pull_request
 permissions:
   contents: read

@@ -5,7 +5,7 @@ from fastapi.responses import RedirectResponse
 from atlas import routes
 from atlas.schemas import Health
 
-app = FastAPI(title="ATLAS", version="1.0.0")
+app = FastAPI(title="Stelline", version="1.0.0")
 app.add_exception_handler(RequestValidationError, routes.invalid)
 app.include_router(routes.router)
 

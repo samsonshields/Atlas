@@ -1,4 +1,4 @@
-/* Atlas · Daylight. The single place for design tokens: Astryx theme tokens first, then Atlas extras. */
+/* Stelline · Daylight. The single place for design tokens: Astryx theme tokens first, then Stelline extras. */
 :root,
 [data-astryx-theme] {
   color-scheme: light;
@@ -144,23 +144,17 @@ header {
   font-size: 20px;
   gap: 10px;
 }
+/* The Stelline mark, as drawn in Eldon's Relief navbar. */
 .orbit {
   display: block;
+  flex: none;
   width: 24px;
   height: 24px;
-  border: 2px solid;
-  border-radius: 50%;
-  position: relative;
-}
-.orbit:after {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--blue);
-  right: -3px;
-  top: -1px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .mode,
 small,

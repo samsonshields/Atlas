@@ -1,6 +1,8 @@
-# ATLAS
+# Stelline
 
-ATLAS lets users compare import suppliers over time and trace each percentage back to the two dollar amounts behind it. The initial public release uses synthetic for Germany and five suppliers from 2010 through 2023. It runs locally without API keys.
+Stelline lets users compare import suppliers over time and trace each percentage back to the two dollar amounts behind it. The initial public release uses synthetic for Germany and five suppliers from 2010 through 2023. It runs locally without API keys.
+
+Stelline was first called ATLAS. The old name remains only in code identifiers: the `atlas` Python package, the `ATLAS_*` environment variables and the `.env.atlas-db` file.
 
 [Run locally](#synthetic-release-candidate) · [Feature tour](#feature-tour) · [Mobile views](#mobile-views) · [Developer setup](#development)
 
@@ -24,7 +26,7 @@ Search for **Germany** to see all five suppliers, or enter a country code such a
 
 | Home | Search results |
 | --- | --- |
-| [![ATLAS home with a halftone globe, country search and featured China example](docs/review/home-1440.png)](docs/review/home-1440.png) | [![Searching for Germany lists China, France, the Netherlands, Poland and the United States](docs/review/search.png)](docs/review/search.png) |
+| [![Stelline home with a halftone globe, country search and featured China example](docs/review/home-1440.png)](docs/review/home-1440.png) | [![Searching for Germany lists China, France, the Netherlands, Poland and the United States](docs/review/search.png)](docs/review/search.png) |
 
 ### Compare suppliers across 14 years
 
@@ -65,7 +67,7 @@ make ci
 make dev
 ```
 
-Open [ATLAS](http://127.0.0.1:5173/) and [proxied health](http://127.0.0.1:5173/api/v1/health). Expect `{"status":"ok"}`. Ctrl-C stops both servers. To change the API port, copy `.env.example` to `.env` and edit `ATLAS_API_PORT`. Keep secrets out of Vite variables.
+Open [Stelline](http://127.0.0.1:5173/) and [proxied health](http://127.0.0.1:5173/api/v1/health). Expect `{"status":"ok"}`. Ctrl-C stops both servers. To change the API port, copy `.env.example` to `.env` and edit `ATLAS_API_PORT`. Keep secrets out of Vite variables.
 
 Check [readiness](http://127.0.0.1:5173/api/v1/ready), [catalog](http://127.0.0.1:5173/api/v1/catalog) and [the China series](http://127.0.0.1:5173/api/v1/series?release_id=demo-v1&reporter=DEU&partners=CHN&start=2010&end=2023). In [Explore](http://127.0.0.1:5173/explore), use Q/E to roll the globe and Home to reset it.
 

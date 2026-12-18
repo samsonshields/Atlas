@@ -67,7 +67,7 @@ def load_demo(path: Path = DEMO, *, release_id: str = "demo-v1") -> MemoryReader
     release = Release(
         id=release_id,
         mode="synthetic",
-        provider="ATLAS demo",
+        provider="Stelline demo",
         fetched_at=FETCHED,
         published_at=datetime(2024, 1, 2, tzinfo=UTC),
         manifest_sha256=manifest([source.content_sha256 for source in sources]),
