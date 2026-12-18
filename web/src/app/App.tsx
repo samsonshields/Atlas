@@ -25,7 +25,7 @@ import {
   type Selection,
 } from "./selection";
 import { Arrow, Search } from "./Search";
-import "./atlas.css";
+import "./stelline.css";
 
 const Globe = lazy(() => import("../ui/Globe"));
 const Trend = lazy(() => import("../features/trend/Trend"));
@@ -38,7 +38,7 @@ export function App() {
   return (
     <Theme theme={neutralTheme} mode="light">
       <QueryClientProvider client={client}>
-        <Atlas />
+        <Stelline />
       </QueryClientProvider>
     </Theme>
   );
@@ -88,7 +88,7 @@ function Spark({ rows }: { rows: Row[] }) {
     </svg>
   );
 }
-function Atlas() {
+function Stelline() {
   const [location, setUrl] = useState(() => new URL(window.location.href));
   const [fallback, setFallback] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -195,8 +195,11 @@ function Atlas() {
   const header = (
     <header>
       <a className="brand" href="/">
-        <span className="orbit" />
-        Atlas
+        <svg className="orbit" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18" />
+        </svg>
+        Stelline
       </a>
       <span className="mode">{mode}</span>
       <button

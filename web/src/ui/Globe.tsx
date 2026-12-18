@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import mesh from "virtual:atlas-mesh";
+import mesh from "virtual:stelline-mesh";
 import type { Country, Pair } from "../app/selection";
 import { center, dot, rad, turn, vector } from "./rotation";
 

@@ -5,11 +5,11 @@ import { expect, test } from "vitest";
 import { App } from "./App";
 import { matches } from "./selection";
 
-test("the shell identifies ATLAS and labels synthetic data", () => {
+test("the shell identifies Stelline and labels synthetic data", () => {
   const container = document.createElement("div");
   const root = createRoot(container);
   flushSync(() => root.render(<App />));
-  expect(container.querySelector(".brand")?.textContent).toBe("Atlas");
+  expect(container.querySelector(".brand")?.textContent).toBe("Stelline");
   expect(container.querySelector("main h1")?.textContent).toBe(
     "Explore how countries trade.",
   );

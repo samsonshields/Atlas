@@ -174,7 +174,7 @@ function Actions({ s }: { s: Selection }) {
           }
         }}
       />
-      <a className="csv-link" download="atlas.csv" href={csvLink(s)}>
+      <a className="csv-link" download="stelline.csv" href={csvLink(s)}>
         Download CSV
       </a>
       {copied === true && <span role="status">Link copied</span>}

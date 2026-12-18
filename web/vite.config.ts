@@ -6,12 +6,12 @@ const port = process.env.ATLAS_API_PORT ?? "8000";
 export default defineConfig({
   plugins: [
     {
-      name: "atlas-mesh",
+      name: "stelline-mesh",
       resolveId(id) {
-        if (id === "virtual:atlas-mesh") return "\0atlas-mesh";
+        if (id === "virtual:stelline-mesh") return "\0stelline-mesh";
       },
       load(id) {
-        if (id === "\0atlas-mesh") return mesh();
+        if (id === "\0stelline-mesh") return mesh();
       },
     },
   ],

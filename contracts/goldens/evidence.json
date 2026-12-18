@@ -2,7 +2,7 @@
   "release": {
     "id": "demo-v1",
     "mode": "synthetic",
-    "provider": "ATLAS demo",
+    "provider": "Stelline demo",
     "fetched_at": "2024-01-01T00:00:00Z",
     "published_at": "2024-01-02T00:00:00Z",
     "manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",

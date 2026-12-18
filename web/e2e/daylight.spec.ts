@@ -124,7 +124,7 @@ test("copy and export the same pinned series, then reload", async ({
   const csv = await readFile(await (await download).path(), "utf8");
   expect(csv.trim().split("\n")).toHaveLength(15);
   expect(csv).toContain(
-    "demo-v1,synthetic,USD,DEU,CHN,2023,148800000000.00,1200000000000.00,12.400000,4.200000,,demo-p23,demo-w23",
+    "demo-v1,synthetic,USD,DEU,CHN,2023,148800000000.00,1200000000000.00,12.400000,4.200000,12.4,4.2,,demo-p23,demo-w23",
   );
   await page.reload();
   await expect(page.locator(".numbers")).toContainText("12.4%");
