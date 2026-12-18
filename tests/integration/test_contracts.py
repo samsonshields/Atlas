@@ -116,7 +116,7 @@ def test_reported_zero_is_distinct_from_missing() -> None:
     data.update(partner_usd="0.00", partner_ref="demo-zero")
     with pytest.raises(ValidationError):
         SeriesRow.model_validate(data)
-    data.update(share_pct="0.000000", delta_pp=None, reason="missing_start")
+    data.update(share_pct="0.000000", share_pct_display="0.0", reason="missing_start")
     assert SeriesRow.model_validate(data).partner_usd == "0.00"
     for amount in [0, "-1.00", "1.001"]:
         with pytest.raises(ValidationError):

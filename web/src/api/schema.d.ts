@@ -258,6 +258,8 @@ export interface components {
         SeriesRow: {
             /** Delta Pp */
             delta_pp: string | null;
+            /** Delta Pp Display */
+            delta_pp_display: string | null;
             /** Partner */
             partner: string;
             /** Partner Ref */
@@ -270,6 +272,8 @@ export interface components {
             reporter: string;
             /** Share Pct */
             share_pct: string | null;
+            /** Share Pct Display */
+            share_pct_display: string | null;
             /** World Ref */
             world_ref: string | null;
             /** World Usd */

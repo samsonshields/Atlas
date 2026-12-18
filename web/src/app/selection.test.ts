@@ -62,7 +62,7 @@ test("changing the range clamps the cursor and pins identical CSV filters", () =
     "/api/v1/export.csv?release_id=pinned+v1&reporter=DEU&partners=CHN%2CFRA&start=2010&end=2014",
   );
 });
-test("exact money, gaps and half-up display", () => {
+test("metric labels preserve the server's display strings and gaps", () => {
   const row: Row = {
     year: 2014,
     reporter: "DEU",
@@ -71,13 +71,34 @@ test("exact money, gaps and half-up display", () => {
     world_usd: "100.00",
     share_pct: "0.000000",
     delta_pp: "-1.150000",
+    share_pct_display: "0.0",
+    delta_pp_display: "-1.2",
     reason: null,
     partner_ref: "a",
     world_ref: "b",
   };
   expect(share(row)).toBe("0.0%");
   expect(change(row)).toBe("-1.2 pp");
-  expect(share({ ...row, share_pct: null })).toBe("—");
+  expect(share({ ...row, share_pct: null, share_pct_display: null })).toBe("—");
+  const nearTie = {
+    ...row,
+    share_pct: "8.250000",
+    share_pct_display: "8.2",
+    delta_pp: "4.250000",
+    delta_pp_display: "4.2",
+  };
+  expect(share(nearTie)).toBe("8.2%");
+  expect(change(nearTie)).toBe("+4.2 pp");
+  expect(change({ ...row, delta_pp_display: "1.0" })).toBe("+1.0 pp");
+  expect(change({ ...row, delta_pp_display: "0.0" })).toBe("0.0 pp");
+});
+
+test("money groups digits without changing the supplied cents", () => {
   expect(money(null)).toBe("—");
+  expect(money("0.01")).toBe("$0.01");
+  expect(money("1000.00")).toBe("$1,000");
+  expect(money("1234567890123456789012.10")).toBe(
+    "$1,234,567,890,123,456,789,012.10",
+  );
   expect(money("9007199254740993.25")).toBe("$9,007,199,254,740,993.25");
 });

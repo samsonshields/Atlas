@@ -6,6 +6,8 @@
   "world_usd": "1000000000000.00",
   "share_pct": null,
   "delta_pp": null,
+  "share_pct_display": null,
+  "delta_pp_display": null,
   "reason": "missing_partner",
   "partner_ref": null,
   "world_ref": "demo-w18"

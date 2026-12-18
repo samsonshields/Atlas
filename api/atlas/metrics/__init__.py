@@ -81,11 +81,11 @@ def series(reader: Reader, query: SeriesQuery) -> Series:
                 baseline = current
             share = delta = None
             if current is not None:
-                share = rounded(current.percent(), 6)
+                share = current.percent()
                 if baseline is None:
                     reason = "missing_start"
                 else:
-                    delta = rounded(current.percent(baseline), 6)
+                    delta = current.percent(baseline)
             rows.append(
                 SeriesRow(
                     reporter=query.reporter,
@@ -95,8 +95,11 @@ def series(reader: Reader, query: SeriesQuery) -> Series:
                     world_usd=world.usd if world else None,
                     partner_ref=partner.source_id if partner else None,
                     world_ref=world.source_id if world else None,
-                    share_pct=share,
-                    delta_pp=delta,
+                    # Round each precision independently from the same ratio.
+                    share_pct=rounded(share, 6) if share is not None else None,
+                    delta_pp=rounded(delta, 6) if delta is not None else None,
+                    share_pct_display=display(share) if share is not None else None,
+                    delta_pp_display=display(delta) if delta is not None else None,
                     reason=reason,
                 )
             )

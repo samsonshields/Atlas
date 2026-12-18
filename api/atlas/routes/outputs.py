@@ -51,12 +51,13 @@ def export(reader: Reader, result: Series) -> str:
 
     stream = StringIO(newline="")
     writer = csv.writer(stream)
+    columns = [name for name in SeriesRow.model_fields if not name.endswith("_display")]
     writer.writerow(
         [
             "release_id",
             "mode",
             "unit",
-            *SeriesRow.model_fields,
+            *columns,
             "partner_url",
             "world_url",
         ]
@@ -70,7 +71,7 @@ def export(reader: Reader, result: Series) -> str:
                 safe_text(result.release.id),
                 result.release.mode,
                 result.unit,
-                *values.values(),
+                *(values[name] for name in columns),
                 link(row.partner_ref),
                 link(row.world_ref),
             ]

@@ -19,6 +19,8 @@
       "world_usd": "1000000000000.00",
       "share_pct": "8.200000",
       "delta_pp": "0.000000",
+      "share_pct_display": "8.2",
+      "delta_pp_display": "0.0",
       "reason": null,
       "partner_ref": "demo-p10",
       "world_ref": "demo-w10"
@@ -31,6 +33,8 @@
       "world_usd": "1000000000000.00",
       "share_pct": "8.700000",
       "delta_pp": "0.500000",
+      "share_pct_display": "8.7",
+      "delta_pp_display": "0.5",
       "reason": null,
       "partner_ref": "demo-p11",
       "world_ref": "demo-w11"
@@ -43,6 +47,8 @@
       "world_usd": "1000000000000.00",
       "share_pct": "8.600000",
       "delta_pp": "0.400000",
+      "share_pct_display": "8.6",
+      "delta_pp_display": "0.4",
       "reason": null,
       "partner_ref": "demo-p12",
       "world_ref": "demo-w12"
@@ -55,6 +61,8 @@
       "world_usd": "1000000000000.00",
       "share_pct": "9.000000",
       "delta_pp": "0.800000",
+      "share_pct_display": "9.0",
+      "delta_pp_display": "0.8",
       "reason": null,
       "partner_ref": "demo-p13",
       "world_ref": "demo-w13"
@@ -67,6 +75,8 @@
       "world_usd": "1000000000000.00",
       "share_pct": "9.400000",
       "delta_pp": "1.200000",
+      "share_pct_display": "9.4",
+      "delta_pp_display": "1.2",
       "reason": null,
       "partner_ref": "demo-p14",
       "world_ref": "demo-w14"
@@ -79,6 +89,8 @@
       "world_usd": "1000000000000.00",
       "share_pct": "9.200000",
       "delta_pp": "1.000000",
+      "share_pct_display": "9.2",
+      "delta_pp_display": "1.0",
       "reason": null,
       "partner_ref": "demo-p15",
       "world_ref": "demo-w15"
@@ -91,6 +103,8 @@
       "world_usd": "1000000000000.00",
       "share_pct": "9.700000",
       "delta_pp": "1.500000",
+      "share_pct_display": "9.7",
+      "delta_pp_display": "1.5",
       "reason": null,
       "partner_ref": "demo-p16",
       "world_ref": "demo-w16"
@@ -103,6 +117,8 @@
       "world_usd": "1000000000000.00",
       "share_pct": "10.000000",
       "delta_pp": "1.800000",
+      "share_pct_display": "10.0",
+      "delta_pp_display": "1.8",
       "reason": null,
       "partner_ref": "demo-p17",
       "world_ref": "demo-w17"
@@ -115,6 +131,8 @@
       "world_usd": "1000000000000.00",
       "share_pct": "10.300000",
       "delta_pp": "2.100000",
+      "share_pct_display": "10.3",
+      "delta_pp_display": "2.1",
       "reason": null,
       "partner_ref": "demo-p18",
       "world_ref": "demo-w18"
@@ -127,6 +145,8 @@
       "world_usd": "1000000000000.00",
       "share_pct": "10.100000",
       "delta_pp": "1.900000",
+      "share_pct_display": "10.1",
+      "delta_pp_display": "1.9",
       "reason": null,
       "partner_ref": "demo-p19",
       "world_ref": "demo-w19"
@@ -139,6 +159,8 @@
       "world_usd": "1000000000000.00",
       "share_pct": "11.500000",
       "delta_pp": "3.300000",
+      "share_pct_display": "11.5",
+      "delta_pp_display": "3.3",
       "reason": null,
       "partner_ref": "demo-p20",
       "world_ref": "demo-w20"
@@ -151,6 +173,8 @@
       "world_usd": "1000000000000.00",
       "share_pct": "12.100000",
       "delta_pp": "3.900000",
+      "share_pct_display": "12.1",
+      "delta_pp_display": "3.9",
       "reason": null,
       "partner_ref": "demo-p21",
       "world_ref": "demo-w21"
@@ -163,6 +187,8 @@
       "world_usd": "1000000000000.00",
       "share_pct": "13.600000",
       "delta_pp": "5.400000",
+      "share_pct_display": "13.6",
+      "delta_pp_display": "5.4",
       "reason": null,
       "partner_ref": "demo-p22",
       "world_ref": "demo-w22"
@@ -175,6 +201,8 @@
       "world_usd": "1200000000000.00",
       "share_pct": "12.400000",
       "delta_pp": "4.200000",
+      "share_pct_display": "12.4",
+      "delta_pp_display": "4.2",
       "reason": null,
       "partner_ref": "demo-p23",
       "world_ref": "demo-w23"

@@ -11,14 +11,8 @@ export function Brief({
 }) {
   const { name: supplier } = pair.partner;
   const { name: reporter } = pair.reporter;
-  const delta = row.delta_pp === null ? null : Number(row.delta_pp);
-  const amount =
-    delta === null
-      ? null
-      : Math.abs(delta).toLocaleString("en-US", {
-          minimumFractionDigits: 1,
-          maximumFractionDigits: 1,
-        });
+  const delta = row.delta_pp_display;
+  const amount = delta?.replace(/^-/, "");
   return (
     <section className="brief-text">
       {row.share_pct === null ? (
@@ -43,9 +37,11 @@ export function Brief({
           </p>
         ) : (
           <p>
-            {delta === 0
+            {row.delta_pp === "0.000000" && share(base) === share(row)
               ? `The supplier’s share was ${share(row)} in both ${base.year} and ${row.year}.`
-              : `The supplier’s share ${delta > 0 ? "rose" : "fell"} from ${share(base)} in ${base.year} to ${share(row)} in ${row.year}, a change of ${amount} percentage ${amount === "1.0" ? "point" : "points"}.`}
+              : delta === "0.0"
+                ? `The supplier’s share changed by less than 0.05 percentage points from ${base.year} to ${row.year}.`
+                : `The supplier’s share ${delta.startsWith("-") ? "fell" : "rose"} from ${share(base)} in ${base.year} to ${share(row)} in ${row.year}, a change of ${amount} percentage ${amount === "1.0" ? "point" : "points"}.`}
           </p>
         ))}
       <p>Import share alone cannot establish dependence, risk or causation.</p>
